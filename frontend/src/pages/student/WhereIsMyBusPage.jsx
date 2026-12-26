@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios.js';
+import { RouteProgress } from '../../components/AllPageLoaders.jsx';
 
 function useDebounce(value, delay) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -20,6 +21,7 @@ function useDebounce(value, delay) {
 export default function WhereIsMyBusPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [pageLoading, setPageLoading] = useState(true);
 
   const appStatus = String(user?.applicationStatus || 'NOT_SUBMITTED').toUpperCase();
   const isApproved = Boolean(user?.isApplicationApproved ?? (user?.transportFeePaid || appStatus === 'APPROVED'));
@@ -117,7 +119,8 @@ export default function WhereIsMyBusPage() {
           { from: 'Miyapur', to: 'HITAM College', route: 'R7', routeId: '7' },
           { from: 'Gachibowli', to: 'HITAM College', route: 'R20', routeId: '20' },
         ]);
-      });
+      })
+      .finally(() => setPageLoading(false));
   }, []);
 
   // Search origin stops in PostgreSQL
@@ -301,6 +304,14 @@ export default function WhereIsMyBusPage() {
       localStorage.removeItem('hitam_bus_search_history');
     } catch (_) {}
   };
+
+  if (pageLoading) {
+    return (
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#f4f7f6]">
+        <RouteProgress text="Finding your route…" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f4f7f6]">

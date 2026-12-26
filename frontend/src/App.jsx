@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { useAuth } from './hooks/useAuth.js'
+import { SpinningWheel } from './components/AllPageLoaders.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 
 // Auth & Public
 import LoginPage from './pages/auth/LoginPage.jsx'
@@ -13,15 +15,11 @@ import NotFoundPage from './pages/public/NotFoundPage.jsx'
 import StudentLayout from './components/layout/StudentLayout.jsx'
 import StudentDashboard from './pages/student/StudentDashboard.jsx'
 import BookSeatPage from './pages/student/BookSeatPage.jsx'
-import PaymentPage from './pages/student/PaymentPage.jsx'
 import MyPassPage from './pages/student/MyPassPage.jsx'
 import LiveTrackingPage from './pages/student/LiveTrackingPage.jsx'
 import WhereIsMyBusPage from './pages/student/WhereIsMyBusPage.jsx'
 import BusResultsPage from './pages/student/BusResultsPage.jsx'
 import ContactsPage from './pages/student/ContactsPage.jsx'
-import NotificationsPage from './pages/student/NotificationsPage.jsx'
-import StudentProfilePage from './pages/student/StudentProfilePage.jsx'
-import ApplicationStatusPage from './pages/student/ApplicationStatusPage.jsx'
 
 // Driver pages
 import DriverLayout from './components/layout/DriverLayout.jsx'
@@ -44,7 +42,6 @@ import DriversPage from './pages/admin/DriversPage.jsx'
 import RoutesPage from './pages/admin/RoutesPage.jsx'
 import BusesPage from './pages/admin/BusesPage.jsx'
 import BookingsPage from './pages/admin/BookingsPage.jsx'
-import PaymentsPage from './pages/admin/PaymentsPage.jsx'
 import ComplaintsPage from './pages/admin/ComplaintsPage.jsx'
 import ReportsPage from './pages/admin/ReportsPage.jsx'
 import AnalyticsPage from './pages/admin/AnalyticsPage.jsx'
@@ -55,13 +52,18 @@ import HypegpsDevicesPage from './pages/admin/HypegpsDevicesPage.jsx'
 import ApplicationsPage from './pages/admin/ApplicationsPage.jsx'
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
-  const { user, loading } = useAuth()
+  const ctx = useAuth()
+  if (!ctx) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-[#F8FAFC]">
+        <p className="text-gray-700">Auth context not ready.</p>
+      </div>
+    )
+  }
+  const { user, loading } = ctx
   if (loading) return (
     <div className="flex items-center justify-center min-h-screen bg-[#F8FAFC]">
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-12 h-12 border-4 border-[#40A047] border-t-transparent rounded-full animate-spin" />
-        <span className="text-[#40A047] font-semibold text-sm">Loading HITAM Transport...</span>
-      </div>
+      <SpinningWheel text="Loading HITAM Transport…" />
     </div>
   )
   if (!user) return <Navigate to="/login" replace />
@@ -74,23 +76,30 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   return children
 }
 
-function AppRoutes() {
-  const { user } = useAuth()
-  const role = String(user?.role || 'STUDENT').toUpperCase()
-  const isPaid = Boolean(user?.transportFeePaid || user?.isPaidStudent)
-  const appStatus = String(user?.applicationStatus || (isPaid ? 'APPROVED' : 'NOT_SUBMITTED')).toUpperCase()
-  const isApproved = Boolean(user?.isApplicationApproved && (isPaid || appStatus === 'APPROVED'))
+function AppRoutes() {
+  const ctx = useAuth()
+  const { user, loading } = ctx
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-[#F8FAFC]">
+        <SpinningWheel text="Checking your session…" />
+      </div>
+    )
+  }
+
+  const role = String(user?.role || 'STUDENT').toUpperCase()
+  const isPaid = Boolean(user?.transportFeePaid || user?.isPaidStudent)
+  const appStatus = String(user?.applicationStatus || (isPaid ? 'APPROVED' : 'NOT_SUBMITTED')).toUpperCase()
+  const isApproved = Boolean(user?.isApplicationApproved && (isPaid || appStatus === 'APPROVED'))
+
 
   let studentDestination = '/student'
   if (role === 'STUDENT') {
     if (isPaid) {
       studentDestination = '/student'
-    } else if (appStatus === 'NOT_SUBMITTED' || (!user?.hasSubmittedApplication && appStatus !== 'PENDING' && appStatus !== 'APPROVED' && appStatus !== 'REJECTED')) {
-      studentDestination = '/student/apply'
-    } else if (isApproved) {
-      studentDestination = '/student/find-bus'
     } else {
-      studentDestination = '/student/application-status'
+      studentDestination = '/student/find-bus'
     }
   }
 
@@ -117,16 +126,12 @@ function AppRoutes() {
       />
       <Route path="/transport-application" element={<TransportApplicationPage />} />
       <Route path="/apply" element={user?.role === 'STUDENT' ? <Navigate to="/student/apply" replace /> : <TransportApplicationPage />} />
-      <Route path="/application-status" element={<Navigate to="/student/application-status" replace />} />
 
       {/* Student Routes */}
       <Route path="/student" element={<ProtectedRoute allowedRoles={['STUDENT', 'STAFF']}><StudentLayout /></ProtectedRoute>}>
         <Route index element={<StudentDashboard />} />
         <Route path="apply" element={<TransportApplicationPage />} />
-        <Route path="application-status" element={<ApplicationStatusPage />} />
-        <Route path="status" element={<ApplicationStatusPage />} />
         <Route path="book-seat" element={<BookSeatPage />} />
-        <Route path="payment" element={<PaymentPage />} />
         <Route path="my-pass" element={<MyPassPage />} />
         <Route path="find-bus" element={<WhereIsMyBusPage />} />
         <Route path="where-is-my-bus" element={<WhereIsMyBusPage />} />
@@ -134,8 +139,6 @@ function AppRoutes() {
         <Route path="tracking" element={<LiveTrackingPage />} />
         <Route path="live-tracking" element={<LiveTrackingPage />} />
         <Route path="contacts" element={<ContactsPage />} />
-        <Route path="notifications" element={<NotificationsPage />} />
-        <Route path="profile" element={<StudentProfilePage />} />
       </Route>
 
       {/* Driver Routes */}
@@ -162,7 +165,6 @@ function AppRoutes() {
         <Route path="import" element={<ImportPage />} />
         <Route path="buses" element={<BusesPage />} />
         <Route path="bookings" element={<BookingsPage />} />
-        <Route path="payments" element={<PaymentsPage />} />
         <Route path="complaints" element={<ComplaintsPage />} />
         <Route path="reports" element={<ReportsPage />} />
         <Route path="analytics" element={<AnalyticsPage />} />
@@ -177,22 +179,22 @@ function AppRoutes() {
   )
 }
 
-export default function App() {
-  return (
-    <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 3500,
-            style: { fontFamily: 'Inter', fontSize: '14px', borderRadius: '12px', boxShadow: '0 8px 32px rgba(0,0,0,0.12)' },
-            success: { iconTheme: { primary: '#40A047', secondary: '#fff' } },
-          }}
-        />
-      </AuthProvider>
-    </BrowserRouter>
-  )
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <ErrorBoundary>
+          <AppRoutes />
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 3500,
+              style: { fontFamily: 'Inter', fontSize: '14px', borderRadius: '12px', boxShadow: '0 8px 32px rgba(0,0,0,0.12)' },
+              success: { iconTheme: { primary: '#40A047', secondary: '#fff' } },
+            }}
+          />
+        </ErrorBoundary>
+      </AuthProvider>
+    </BrowserRouter>
+  )
 }
-
-

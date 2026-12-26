@@ -8,6 +8,7 @@ import QRCode from '../../components/common/QRCode.jsx'
 import { formatCurrency, isPassPaid } from '../../utils/helpers.js'
 import { Download, CheckCircle, Bus, User, QrCode, WifiOff } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { PassScan } from '../../components/AllPageLoaders.jsx'
 
 export default function MyPassPage() {
   const { user } = useAuth()
@@ -60,8 +61,8 @@ export default function MyPassPage() {
   }, [user])
 
   if (loading) return (
-    <div className="flex items-center justify-center py-20">
-      <div className="w-10 h-10 border-3 border-[#40A047] border-t-transparent rounded-full animate-spin" style={{ borderWidth: 3 }} />
+    <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+      <PassScan text="Loading your pass…" />
     </div>
   )
 

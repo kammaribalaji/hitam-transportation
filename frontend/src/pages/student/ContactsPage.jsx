@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { contactService } from '../../api/services.js'
 import { Phone, User, Info } from 'lucide-react'
+import { RingingPhone } from '../../components/AllPageLoaders.jsx'
 
 const ROLE_COLORS = {
   'Bus Driver': 'bg-green-100 text-green-700',
@@ -12,10 +13,20 @@ const ROLE_COLORS = {
 
 export default function ContactsPage() {
   const [contacts, setContacts] = useState([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     contactService.getAll().then(r => setContacts(r.data || [])).catch(() => {})
+      .finally(() => setLoading(false))
   }, [])
+
+  if (loading) {
+    return (
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+        <RingingPhone text="Loading contacts…" />
+      </div>
+    )
+  }
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">

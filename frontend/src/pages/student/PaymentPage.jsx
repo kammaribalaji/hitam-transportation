@@ -6,6 +6,7 @@ import { bookingService, paymentService, routeService, seatService } from '../..
 import { useAuth } from '../../hooks/useAuth.js'
 import { formatCurrency } from '../../utils/helpers.js'
 import { CheckCircle, Bus, MapPin, Clock, Wallet, CreditCard, Building, QrCode } from 'lucide-react'
+import { PaymentCard } from '../../components/AllPageLoaders.jsx'
 
 const PAYMENT_METHODS = [
   { id: 'UPI', label: 'UPI Instant', sub: 'Google Pay, PhonePe, Paytm', icon: QrCode },
@@ -30,6 +31,7 @@ export default function PaymentPage() {
   const [selectedSeat, setSelectedSeat] = useState(stateData.selectedSeat || stateData.pendingSeat || null)
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [pageLoading, setPageLoading] = useState(true)
 
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
@@ -54,6 +56,7 @@ export default function PaymentPage() {
         }
       })
       .catch(() => {})
+      .finally(() => setPageLoading(false))
   }, [user])
 
   useEffect(() => {
@@ -73,6 +76,7 @@ export default function PaymentPage() {
         }
       })
       .catch(() => {})
+      .finally(() => setPageLoading(false))
   }, [user])
 
   const handlePay = async () => {
@@ -180,6 +184,22 @@ export default function PaymentPage() {
     } finally {
       setLoading(false)
     }
+  }
+
+  if (pageLoading) {
+    return (
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+        <PaymentCard text="Loading payments…" />
+      </div>
+    )
+  }
+
+  if (pageLoading) {
+    return (
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+        <PaymentCard text="Loading payments…" />
+      </div>
+    )
   }
 
   return (

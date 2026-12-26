@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { seatService, routeService } from '../../api/services.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { Bus } from 'lucide-react'
+import { SeatFill } from '../../components/AllPageLoaders.jsx'
 
 const SEAT_COLORS = {
   AVAILABLE: { bg: 'bg-[#40A047]', text: 'text-white', hover: 'hover:bg-[#2d7a33] hover:scale-105', cursor: 'cursor-pointer' },
@@ -36,6 +37,14 @@ export default function BookSeatPage() {
   const [seats, setSeats] = useState([])
   const [selectedSeat, setSelectedSeat] = useState(null)
   const [loading, setLoading] = useState(true)
+
+  if (loading && !seats.length && !route) {
+    return (
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+        <SeatFill text="Checking available seats…" />
+      </div>
+    )
+  }
 
   const route = routes.find(r => r.id === selectedRouteId) || routes[0]
 

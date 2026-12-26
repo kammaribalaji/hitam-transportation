@@ -148,18 +148,36 @@ export const login = async (req, res, next) => {
 
     let accessLevel = 'STAFF_ADMIN';
     if (user.role === 'STUDENT') {
+      const isApprovedOrPaid = Boolean(
+        isPaid ||
+        isApplicationApproved ||
+        (application && application.status === 'APPROVED' && Boolean(application.accountActivated))
+      );
+
+      // Rule: Unapproved students cannot log in at all
+      if (!isApprovedOrPaid) {
+        if (applicationStatus === 'PENDING' || applicationStatus === 'UNDER_REVIEW') {
+          throw new AppError(
+            'Your transport application is awaiting admin approval. You cannot log in until your application is approved by the admin.',
+            403
+          );
+        }
+        if (applicationStatus === 'REJECTED') {
+          throw new AppError(
+            `Your transport application was rejected by the admin: ${application?.rejectionReason || 'Please contact the Transport Office.'}`,
+            403
+          );
+        }
+        throw new AppError(
+          'Login restricted: Your account has not been approved for transport by the administrator. Please submit an application or wait for admin approval.',
+          403
+        );
+      }
+
       if (isPaid) {
         accessLevel = 'FULL_STUDENT_DASHBOARD';
-      } else if (applicationStatus === 'NOT_SUBMITTED') {
-        accessLevel = 'NOT_SUBMITTED';
-      } else if (applicationStatus === 'PENDING' || applicationStatus === 'UNDER_REVIEW') {
-        accessLevel = 'BLOCKED_PENDING_APPROVAL';
-      } else if (applicationStatus === 'REJECTED') {
-        accessLevel = 'BLOCKED_REJECTED';
-      } else if (isApplicationApproved) {
-        accessLevel = 'RESTRICTED_FIRST_BOOKING';
       } else {
-        accessLevel = 'BLOCKED_INACTIVE';
+        accessLevel = 'RESTRICTED_FIRST_BOOKING';
       }
     }
 

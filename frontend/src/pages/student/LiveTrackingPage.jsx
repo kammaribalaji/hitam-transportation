@@ -36,6 +36,7 @@ import { MapContainer, TileLayer, Polyline, Marker, Popup, useMap } from 'react-
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import WhereIsMyBusTimeline from '../../components/tracking/WhereIsMyBusTimeline.jsx'
+import { LiveLocation } from '../../components/AllPageLoaders.jsx'
 
 const HITAM_CAMPUS_COORD = [17.5953257, 78.4530613]
 const DEFAULT_CENTER = HITAM_CAMPUS_COORD
@@ -251,6 +252,7 @@ export default function LiveTrackingPage() {
   }, [routeParam])
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [selectedIconIndex, setSelectedIconIndex] = useState(0)
+  const [pageLoading, setPageLoading] = useState(true)
   
   // Journey Direction: 'MORNING' (To Campus) | 'RETURN' (From Campus)
   const [journeyDirection, setJourneyDirection] = useState('MORNING')
@@ -290,6 +292,7 @@ export default function LiveTrackingPage() {
         setRoutes(list)
       })
       .catch(() => {})
+      .finally(() => setPageLoading(false))
   }, [])
 
   useEffect(() => {
@@ -401,6 +404,14 @@ export default function LiveTrackingPage() {
       if (timer) clearTimeout(timer)
     }
   }, [isLive, selectedRouteId, fetchAllLocations, fetchSelectedLocation])
+
+  if (pageLoading) {
+    return (
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+        <LiveLocation text="Locating your bus…" />
+      </div>
+    )
+  }
 
   // Live Drive Simulation Engine (Interactive testing & live demonstration)
   const [isSimulating, setIsSimulating] = useState(false)

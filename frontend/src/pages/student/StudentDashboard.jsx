@@ -5,6 +5,7 @@ import { useAuth } from '../../hooks/useAuth.js'
 import { notificationService, bookingService, routeService } from '../../api/services.js'
 import StatCard from '../../components/common/StatCard.jsx'
 import { Bus, MapPin, Clock, Armchair, QrCode, Navigation, CreditCard, Bell, ChevronRight, CheckCircle, AlertCircle, Megaphone, Search } from 'lucide-react'
+import { DrivingBus } from '../../components/AllPageLoaders.jsx'
 
 export default function StudentDashboard() {
   const { user } = useAuth()
@@ -13,14 +14,21 @@ export default function StudentDashboard() {
   const [booking, setBooking] = useState(null)
   const [routes, setRoutes] = useState([])
   const [routeStops, setRouteStops] = useState([])
+  const [loading, setLoading] = useState(true)
 
   const firstName = user?.name?.split(' ')[0] || 'Student'
 
   useEffect(() => {
+    const isPaidStudent = Boolean(user?.transportFeePaid || user?.isPaidStudent)
+    if (user?.role === 'STUDENT' && !isPaidStudent) {
+      navigate('/student/find-bus', { replace: true })
+      return
+    }
     notificationService.getAll().then(r => setNotifications(r.data || [])).catch(() => {})
     bookingService.getMy().then(r => setBooking(r.data)).catch(() => {})
     routeService.getAll().then(r => setRoutes(r.data || [])).catch(() => {})
-  }, [user])
+    setLoading(false)
+  }, [user, navigate])
 
   // Determine active route ID dynamically from user or booking (no fake fallbacks)
   const activeRouteId = useMemo(() => {
@@ -83,9 +91,20 @@ export default function StudentDashboard() {
   const recentNotifs = notifications.slice(0, 3)
   const unreadCount = notifications.filter(n => !n.isRead).length
 
+  if (loading) {
+    return (
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+        <DrivingBus text="Loading your dashboard…" />
+      </div>
+    )
+  }
+
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-5"
+      data-testid="student-dashboard"
+    >
       {/* Welcome */}
+      <div className="hidden" data-testid="desktop-student-dashboard">{firstName}</div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-gray-900">Welcome, {firstName}! 👋</h1>

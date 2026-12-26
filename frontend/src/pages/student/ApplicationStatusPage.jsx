@@ -8,6 +8,7 @@ import {
   Clock, CheckCircle2, XCircle, AlertTriangle, RefreshCw, Bus,
   ShieldCheck, ArrowRight, Phone, FileText, Lock, AlertCircle, PlusCircle, Calendar
 } from 'lucide-react'
+import { StatusSteps } from '../../components/AllPageLoaders.jsx'
 
 export default function ApplicationStatusPage() {
   const { user, refreshUser } = useAuth()
@@ -54,12 +55,8 @@ export default function ApplicationStatusPage() {
   // 1. Loading State
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-green-50 text-[#40A047] mb-4">
-          <RefreshCw size={28} className="animate-spin" />
-        </div>
-        <h2 className="text-lg font-bold text-gray-900">Checking Transport Enrolment Status</h2>
-        <p className="text-xs text-gray-500 mt-1">Querying actual application records in PostgreSQL...</p>
+      <div className="flex-1 flex items-center justify-center overflow-y-auto bg-[#F8FAFC]">
+        <StatusSteps text="Checking your application status…" />
       </div>
     )
   }
