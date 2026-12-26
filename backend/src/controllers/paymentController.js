@@ -80,8 +80,8 @@ export const verifyPayment = async (req, res, next) => {
       throw new AppError('Access denied: Payment record does not belong to you', 403);
     }
 
-    // Check for explicit failed, cancelled, or unverified statuses from gateway
-    const incomingStatus = String(req.body.status || 'PAID').toUpperCase();
+    // Incoming status from the browser is not trusted for success; only failed/cancelled is accepted.
+    const incomingStatus = String(req.body.status || '').toUpperCase();
     if (incomingStatus === 'FAILED' || incomingStatus === 'CANCELLED') {
       const updatedPayment = await prisma.payment.update({
         where: { id: payment.id },
@@ -92,7 +92,7 @@ export const verifyPayment = async (req, res, next) => {
       });
       return res.status(400).json({
         success: false,
-        message: `Payment verification failed: Gateway reported status ${incomingStatus}. Access remains restricted.`,
+        message: `Payment verification failed: Gateway reported status ${incomingStatus}. Access remains restricted. Mark the payment PAID via admin approval if appropriate.`,
         payment: serialize(updatedPayment),
       });
     }

@@ -7,7 +7,7 @@ import { transportApplicationService } from '../../api/services.js'
 import {
   Clock, CheckCircle2, XCircle, AlertTriangle, RefreshCw, Bus,
   ShieldCheck, ArrowRight, Phone, FileText, Lock, AlertCircle, PlusCircle, Calendar
-} from 'lucide-react'
+} from '../../components/StudentIcons.jsx'
 import { StatusSteps } from '../../components/AllPageLoaders.jsx'
 
 export default function ApplicationStatusPage() {

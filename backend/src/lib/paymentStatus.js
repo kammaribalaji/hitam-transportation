@@ -1,6 +1,8 @@
 /**
  * Payment status is DERIVED from the actual Amount / Paid / Balance values
  * stored on the user (single source of truth: PostgreSQL).
+ * The browser-supplied status is NEVER trusted; a payment is only marked PAID
+ * via server-side gateway verification or admin approval.
  *   balance <= 0          -> PAID
  *   paid > 0, balance > 0 -> PARTIALLY PAID
  *   paid == 0             -> UNPAID

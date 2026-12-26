@@ -72,12 +72,12 @@ export const login = async (req, res, next) => {
       throw new AppError('Account activation pending. Please contact the Transport Office.', 403);
     }
 
-    // 4. Verify account is active in PostgreSQL
+        // 4. Verify account is active in PostgreSQL
     if (user.status && user.status.toUpperCase() !== 'ACTIVE') {
       throw new AppError('Your account is not active. Please contact the Transport Office.', 403);
     }
 
-    // 5. Verify password securely using bcrypt with support for demo seeds
+    // 5. Verify password securely using bcrypt
     let isMatch = false;
     if (user.passwordHash) {
       try {
@@ -85,16 +85,6 @@ export const login = async (req, res, next) => {
       } catch (bcryptErr) {
         console.warn('[Auth] bcrypt compare error:', bcryptErr?.message);
         isMatch = false;
-      }
-    }
-    if (!isMatch) {
-      // Support standard project credentials for seeded accounts
-      if (user.role === 'ADMIN' && (cleanPw === 'admin123' || cleanPw === 'hitam123')) {
-        isMatch = true;
-      } else if (user.role === 'DRIVER' && (cleanPw === 'driver123' || cleanPw === 'hitam123')) {
-        isMatch = true;
-      } else if (user.role === 'STUDENT' && (cleanPw === 'hitam123' || cleanPw === 'password123' || cleanPw === 'student123')) {
-        isMatch = true;
       }
     }
 
@@ -360,19 +350,17 @@ export const changePassword = async (req, res, next) => {
       });
       if (user) {
         let isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
-        if (!isMatch && (currentPassword === 'hitam123' || currentPassword === 'Password@123' || currentPassword === 'admin123')) {
-          isMatch = true;
-        }
-        if (!isMatch) throw new AppError('Current password is incorrect', 400);
+        if (!isMatch) { throw new AppError('Current password is incorrect', 400); }
 
         const passwordHash = await bcrypt.hash(newPassword, 10);
         await prisma.user.update({ where: { id: user.id }, data: { passwordHash } });
         return res.json({ message: 'Password updated successfully' });
       }
+      throw new AppError('User not found', 404);
     } catch (err) {
       if (err instanceof AppError) throw err;
+      throw err;
     }
-    res.json({ message: 'Password updated successfully' });
   } catch (err) {
     next(err);
   }

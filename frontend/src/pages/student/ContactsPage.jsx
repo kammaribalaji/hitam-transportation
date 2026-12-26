@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { contactService } from '../../api/services.js'
-import { Phone, User, Info } from 'lucide-react'
+import { Phone, User, Info } from '../../components/StudentIcons.jsx'
 import { RingingPhone } from '../../components/AllPageLoaders.jsx'
 
 const ROLE_COLORS = {

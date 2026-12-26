@@ -6,7 +6,7 @@ const router = Router();
 
 router.use(protect);
 
-router.get('/', getPassengersByRoute);
+router.get('/', authorize('DRIVER', 'ADMIN'), getPassengersByRoute);
 router.put('/attendance', authorize('DRIVER', 'ADMIN'), markAttendance);
 router.post('/scan-qr', authorize('DRIVER', 'ADMIN'), scanQR);
 

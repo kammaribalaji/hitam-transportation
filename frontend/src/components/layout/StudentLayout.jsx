@@ -2,12 +2,13 @@ import React, { useState, useRef, useEffect, useMemo } from 'react'
 
 import { NavLink, useNavigate, Outlet, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
+import { HeaderTop } from '../../components/HeaderTop.jsx'
 import {
   LayoutDashboard, Search, MapPin,
   QrCode, Armchair, Phone,
   LogOut, X,
   Bus, PlusCircle
-} from 'lucide-react'
+} from '../StudentIcons.jsx'
 
 // ---------------------------------------------------------------------------
 // Primary nav items — single horizontal line on desktop/laptop
@@ -81,58 +82,7 @@ function TopNavLinks({ locationPath }) {
 // ---------------------------------------------------------------------------
 // Avatar dropdown — Logout only
 // ---------------------------------------------------------------------------
-function AvatarDropdown({ onLogout }) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef(null)
-  const navigate = useNavigate()
-  const { user } = useAuth()
 
-  useEffect(() => {
-    const handleOutside = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false)
-    }
-    document.addEventListener('mousedown', handleOutside)
-    return () => document.removeEventListener('mousedown', handleOutside)
-  }, [])
-
-  const handleLogout = () => {
-    setOpen(false)
-    if (onLogout) onLogout()
-    navigate('/login')
-  }
-
-  const initials = user?.avatarInitial || user?.name?.[0] || 'S'
-
-  return (
-    <div ref={ref} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="w-8 h-8 bg-[#40A047] rounded-full flex items-center justify-center text-white text-sm font-bold transition-colors hover:bg-[#2d7a33]"
-        aria-expanded={open}
-      >
-        {initials}
-      </button>
-
-      {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-xl shadow-lg border border-gray-100 py-1 z-50">
-          <div className="px-3.5 py-2 border-b border-gray-100">
-            <p className="text-sm font-semibold text-gray-900 truncate">{user?.name || 'Student'}</p>
-            <p className="text-xs text-gray-500 font-mono">{user?.rollNumber}</p>
-          </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex items-center gap-2.5 w-full px-3.5 py-2 rounded-lg text-sm font-semibold text-red-600 hover:bg-red-50"
-          >
-            <LogOut size={15} />
-            Logout
-          </button>
-        </div>
-      )}
-    </div>
-  )
-}
 
 // ---------------------------------------------------------------------------
 // Desktop Top Nav bar
@@ -144,13 +94,7 @@ function TopNav({ locationPath, isPaid, onLogout }) {
         <div className="flex items-center justify-between h-14">
           {/* Left: logo + brand */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 bg-[#40A047] rounded-xl flex items-center justify-center shrink-0 shadow-sm">
-              <Bus size={20} className="text-white" />
-            </div>
-            <div className="leading-tight">
-              <p className="font-black text-gray-900 text-sm tracking-tight">HITAM TRANSPORT</p>
-              <p className="text-[#40A047] text-[10px] font-semibold tracking-wider">TRANSPORT SYSTEM</p>
-            </div>
+            <img src="/logo.png" alt="HITAM Transport" className="h-13 w-auto max-w-[300px] object-contain shrink-0 ml-4" />
           </div>
 
           {/* Center: nav links */}
@@ -158,7 +102,7 @@ function TopNav({ locationPath, isPaid, onLogout }) {
             <TopNavLinks locationPath={locationPath} />
           </nav>
 
-          {/* Right: fee status + notification bell + avatar */}
+          {/* Right: fee status + header top controls */}
           <div className="flex items-center gap-2 ml-2 flex-shrink-0">
             {isPaid ? (
               <span className="hidden md:flex items-center gap-1.5 px-3 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded-full border border-green-200 whitespace-nowrap">
@@ -171,16 +115,10 @@ function TopNav({ locationPath, isPaid, onLogout }) {
                 Transport Fee: Pending
               </span>
             )}
-            {/* Notification bell — visual indicator only; no /student/notifications route/page */}
-            <button
-              type="button"
-              className="relative p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
-              aria-label="Notifications"
-            >
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full" />
-              <span className="text-lg" aria-hidden="true">🔔</span>
-            </button>
-            <AvatarDropdown onLogout={onLogout} />
+            <HeaderTop
+              onNotificationClick={() => { /* Student has no notifications page. */ }}
+              onLogout={onLogout}
+            />
           </div>
         </div>
       </div>
@@ -340,7 +278,6 @@ export default function StudentLayout() {
 
       {/* Main content */}
       <main className="flex-1 overflow-y-auto">
-        {/* Bottom padding on mobile for fixed bottom nav */}
         <div className="p-4 sm:p-6 max-w-7xl mx-auto lg:pb-0 md:pb-0">
           <Outlet />
         </div>
@@ -373,11 +310,8 @@ function HeaderBrand({ user, onLogout, statusColor, statusText }) {
   return (
     <header className="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6 shadow-sm">
       <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${statusColor || 'bg-[#40A047]'}`}>
-          <Bus size={22} className="text-white" />
-        </div>
+        <img src="/logo.png" alt="HITAM Transport" className="h-10 w-auto max-w-[180px] object-contain shrink-0" />
         <div>
-          <p className="font-black text-gray-900 text-sm leading-tight tracking-tight">HITAM TRANSPORT</p>
           {statusText && (
             <div className="flex items-center gap-2 mt-0.5">
               <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${statusColor === 'bg-red-600' ? 'text-red-700 bg-red-50 border-red-200' : statusColor === 'bg-amber-500' ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200'}`}>

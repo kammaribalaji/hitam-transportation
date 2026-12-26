@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { notificationService } from '../../api/services.js'
-import { Bell, CheckCheck, Armchair, CreditCard, Megaphone } from 'lucide-react'
+import { Bell, CheckCheck, Armchair, CreditCard, Megaphone } from '../../components/StudentIcons.jsx'
 import toast from 'react-hot-toast'
 
 const FILTERS = ['All', 'Unread', 'Seats', 'Payments']

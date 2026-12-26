@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../../hooks/useAuth.js'
+import { HeaderTop } from '../../components/HeaderTop.jsx'
+import { SidebarTop } from '../../components/SidebarTop.jsx'
 import {
   LayoutDashboard, Route, Users, QrCode, Navigation, Truck,
   Fuel, AlertTriangle, Bell, User, LogOut, Menu, Bus
@@ -31,21 +33,13 @@ export default function DriverLayout() {
     <div className="flex flex-col h-full">
       <div className="p-5 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#40A047] rounded-xl flex items-center justify-center flex-shrink-0">
-            <Bus size={22} className="text-white" />
-          </div>
-          <div>
-            <p className="text-white font-bold text-sm">COLLEGE</p>
-            <p className="text-green-400 text-xs font-medium">TRANSPORT SYSTEM</p>
-          </div>
+          <img src="/logo.png" alt="HITAM Transport" className="h-10 w-auto max-w-[180px] object-contain shrink-0" style={{ background: "#fff", borderRadius: 8, padding: 4 }} />
         </div>
       </div>
 
       <div className="p-4 border-b border-white/10">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#40A047] rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-            {user?.avatarInitial || user?.name?.[0] || 'D'}
-          </div>
+          <div className="flex items-center gap-3 min-w-0">
+            <SidebarTop user={user} />
           <div className="min-w-0">
             <p className="text-white text-sm font-semibold truncate">{user?.name}</p>
             <p className="text-green-400 text-xs">{user?.assignedBusNumber || 'TS 09 AB 1234'}</p>
@@ -111,12 +105,10 @@ export default function DriverLayout() {
               <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
               On Route
             </span>
-            <NavLink to="/driver/notifications" className="p-2 rounded-lg hover:bg-gray-100 transition-colors">
-              <Bell size={19} className="text-gray-600" />
-            </NavLink>
-            <NavLink to="/driver/profile" className="w-8 h-8 bg-[#40A047] rounded-full flex items-center justify-center text-white text-sm font-bold">
-              {user?.avatarInitial || user?.name?.[0] || 'D'}
-            </NavLink>
+            <HeaderTop
+              onNotificationClick={() => navigate('/driver/notifications')}
+              onLogout={handleLogout}
+            />
           </div>
         </header>
 

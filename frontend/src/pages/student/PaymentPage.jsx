@@ -5,7 +5,7 @@ import toast from 'react-hot-toast'
 import { bookingService, paymentService, routeService, seatService } from '../../api/services.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { formatCurrency } from '../../utils/helpers.js'
-import { CheckCircle, Bus, MapPin, Clock, Wallet, CreditCard, Building, QrCode } from 'lucide-react'
+import { CheckCircle, Bus, MapPin, Clock, Wallet, CreditCard, Building, QrCode } from '../../components/StudentIcons.jsx'
 import { PaymentCard } from '../../components/AllPageLoaders.jsx'
 
 const PAYMENT_METHODS = [

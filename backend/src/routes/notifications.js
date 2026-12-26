@@ -1,13 +1,24 @@
-import { Router } from 'express';
-import { getNotifications, markAllRead, createNotification } from '../controllers/notificationController.js';
-import { protect, authorize } from '../middlewares/auth.js';
+import { Router } from 'express'
+import { notificationService } from '../services/notificationService.js'
 
-const router = Router();
+const router = Router()
 
-router.use(protect);
+router.get('/', async (req, res) => {
+  try {
+    const notifications = notificationService.getAll(req.user)
+    res.json(notifications || [])
+  } catch (err) {
+    res.status(500).json({ message: err?.message || 'Server error' })
+  }
+})
 
-router.get('/', getNotifications);
-router.put('/mark-all-read', markAllRead);
-router.post('/', authorize('ADMIN'), createNotification);
+router.put('/mark-all-read', async (req, res) => {
+  try {
+    await notificationService.markAllRead(req.user)
+    res.json({ ok: true })
+  } catch (err) {
+    res.status(500).json({ message: err?.message || 'Server error' })
+  }
+})
 
-export default router;
+export default router

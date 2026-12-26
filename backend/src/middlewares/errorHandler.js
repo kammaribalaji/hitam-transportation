@@ -1,5 +1,6 @@
 export const errorHandler = (err, req, res, next) => {
-  console.error(err);
+      console.error(err?.message || err);
+
 
   // Friendly messages for common Prisma errors (unique violations, missing rows, connection/auth issues).
   if (err.code === 'P2002') {
@@ -19,15 +20,16 @@ export const errorHandler = (err, req, res, next) => {
     return res.status(400).json({ message: 'Operation failed because a related record is referenced elsewhere.' });
   }
 
-  const status = err.statusCode || (typeof err.status === 'number' ? err.status : 500);
+  const status = typeof err.statusCode === 'number' ? err.statusCode : (typeof err.status === 'number' ? err.status : 500);
   const isCustomError =
     err instanceof AppError ||
     err.name === 'AppError' ||
     err.isOperational ||
-    (status >= 400 && status < 500);
+    (typeof err.statusCode === 'number' && err.statusCode >= 400 && err.statusCode < 500) ||
+    (typeof err.status === 'number' && err.status >= 400 && err.status < 500);
 
   res.status(status).json({
-    message: isCustomError && err.message ? err.message : 'Server error occurred. Please try again.',
+    message: isCustomError && typeof err.message === 'string' && err.message ? err.message : 'Server error occurred. Please try again.',
   });
 };
 

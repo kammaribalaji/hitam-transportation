@@ -4,7 +4,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import {
   Search, ArrowRightLeft, Bus, MapPin, Clock, Star, X, 
   ChevronRight, ChevronDown, ArrowRight, AlertCircle, Loader2
-} from 'lucide-react';
+} from '../../components/StudentIcons.jsx';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios.js';
 import { RouteProgress } from '../../components/AllPageLoaders.jsx';

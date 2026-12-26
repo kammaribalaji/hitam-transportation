@@ -6,7 +6,7 @@ import { bookingService } from '../../api/services.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import QRCode from '../../components/common/QRCode.jsx'
 import { formatCurrency, isPassPaid } from '../../utils/helpers.js'
-import { Download, CheckCircle, Bus, User, QrCode, WifiOff } from 'lucide-react'
+import { Download, CheckCircle, Bus, User, QrCode, WifiOff } from '../../components/StudentIcons.jsx'
 import toast from 'react-hot-toast'
 import { PassScan } from '../../components/AllPageLoaders.jsx'
 
@@ -131,13 +131,8 @@ export default function MyPassPage() {
         <div className="bg-[#1E293B] px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[#40A047] rounded-xl flex items-center justify-center">
-                <Bus size={20} className="text-white" />
-              </div>
-              <div>
-                <p className="text-white font-bold text-base leading-tight">HITAM</p>
-                <p className="text-gray-400 text-xs tracking-widest">ANNUAL BUS PASS</p>
-              </div>
+              <img src="/logo.png" alt="HITAM Transport" className="h-10 w-auto max-w-[180px] object-contain shrink-0" style={{ background: "#fff", borderRadius: 8, padding: 4 }} />
+              <p className="text-gray-400 text-xs tracking-widest">ANNUAL BUS PASS</p>
             </div>
             <span className="px-3 py-1 bg-white/20 text-white text-xs font-bold rounded-lg tracking-wide">VALID: 1 YEAR</span>
           </div>

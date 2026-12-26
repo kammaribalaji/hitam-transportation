@@ -24,7 +24,7 @@ router.get('/my', getMyPayments);
 router.post('/', createPayment);
 router.post('/initiate', initiatePayment);
 router.post('/order', initiatePayment);
-router.post('/verify', verifyPayment);
+router.post('/verify', authorize('ADMIN', 'DRIVER'), verifyPayment);
 router.put('/:paymentId/status', authorize('ADMIN'), updatePaymentStatus);
 
 export default router;

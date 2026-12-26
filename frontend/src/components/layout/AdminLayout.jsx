@@ -2,6 +2,9 @@ import React, { useState } from 'react'
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../../hooks/useAuth.js'
+import { HeaderTop } from '../../components/HeaderTop.jsx'
+import { AdminAvatarBlock } from '../../components/AdminAvatarBlock.jsx'
+import { SidebarTop } from '../../components/SidebarTop.jsx'
 import {
   LayoutDashboard, Users, UserCheck, Route, Bus, BookOpen,
   CreditCard, MessageSquare, BarChart2, TrendingUp,
@@ -59,18 +62,15 @@ export default function AdminLayout() {
       {/* Logo */}
       <div className="px-5 py-4 border-b border-white/8">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 bg-[#40A047] rounded-lg flex items-center justify-center flex-shrink-0">
-            <Bus size={20} className="text-white" />
-          </div>
-          <div>
-            <p className="text-white font-bold text-xs leading-tight tracking-wide">SMART COLLEGE</p>
-            <p className="text-[#40A047] text-[10px] font-semibold tracking-wider">TRANSPORT SYSTEM</p>
-          </div>
+          <img src="/logo.png" alt="HITAM Transport" className="h-10 w-auto max-w-[180px] object-contain shrink-0" style={{ background: "#fff", borderRadius: 8, padding: 4 }} />
         </div>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
+                <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
+                        <SidebarTop user={user} role="ADMIN" />
+              <AdminAvatarBlock />
+
         {navItems.map(({ to, icon: Icon, label, end }) => (
           <NavLink key={to} to={to} end={end} onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
@@ -142,20 +142,10 @@ export default function AdminLayout() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button className="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
-              <Bell size={18} className="text-gray-600" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
-            <div className="flex items-center gap-2 pl-2 border-l border-gray-200">
-              <div className="w-8 h-8 bg-[#40A047] rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                {user?.avatarInitial || user?.name?.[0] || 'A'}
-              </div>
-              <div className="hidden md:block">
-                <p className="text-xs font-semibold text-gray-800 leading-tight">{user?.name || 'Admin'}</p>
-                <p className="text-[10px] text-gray-400">Super Admin</p>
-              </div>
-              <ChevronDown size={13} className="text-gray-400 hidden md:block" />
-            </div>
+            <HeaderTop
+              onNotificationClick={() => navigate('/admin/announcements')}
+              onLogout={handleLogout}
+            />
           </div>
         </header>
 

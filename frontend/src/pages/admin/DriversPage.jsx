@@ -24,7 +24,7 @@ export default function DriversPage() {
 
   const onAdd = async (data) => {
     try {
-      await userService.create({ ...data, role: 'DRIVER', password: 'hitam123' })
+      await userService.create({ ...data, role: 'DRIVER' })
       toast.success('Driver added successfully')
       setAddModal(false)
       reset()
@@ -89,7 +89,6 @@ export default function DriversPage() {
               {errors[name] && <p className="text-red-500 text-xs mt-1">{errors[name].message}</p>}
             </div>
           ))}
-          <p className="text-xs text-gray-400">Default password: <code className="bg-gray-100 px-1.5 py-0.5 rounded">hitam123</code></p>
           <div className="flex gap-2 pt-2">
             <button type="submit" className="flex-1 py-3 bg-[#40A047] text-white font-bold rounded-xl text-sm">Add Driver</button>
             <button type="button" onClick={() => { setAddModal(false); reset() }} className="flex-1 py-3 border-2 border-gray-200 text-gray-600 font-semibold rounded-xl text-sm">Cancel</button>

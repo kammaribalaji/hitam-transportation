@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { useAuth } from '../../hooks/useAuth.js'
 import { notificationService, bookingService, routeService } from '../../api/services.js'
 import StatCard from '../../components/common/StatCard.jsx'
-import { Bus, MapPin, Clock, Armchair, QrCode, Navigation, CreditCard, Bell, ChevronRight, CheckCircle, AlertCircle, Megaphone, Search } from 'lucide-react'
+import { Bus, MapPin, Clock, Armchair, QrCode, Navigation, CreditCard, Bell, ChevronRight, CheckCircle, AlertCircle, Megaphone, Search } from '../../components/StudentIcons.jsx'
 import { DrivingBus } from '../../components/AllPageLoaders.jsx'
 
 export default function StudentDashboard() {

@@ -51,9 +51,8 @@ export default function DriverProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Left – avatar */}
         <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center">
-          <div className="w-24 h-24 bg-[#40A047] rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <span className="text-3xl font-bold text-white">{user?.avatarInitial || user?.name?.[0] || 'D'}</span>
-          </div>
+          <TopAvatar user={user} />
+          <span className="sr-only">Avatar for {user?.name || 'user'}</span>
           <p className="text-base font-bold text-gray-900">{user?.name}</p>
           <p className="text-sm text-[#40A047] font-semibold mt-1">{user?.rollNumber}</p>
           <p className="text-xs text-gray-500 mt-1">Bus Driver</p>

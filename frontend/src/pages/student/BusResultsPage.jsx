@@ -3,7 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import {
   Bus, MapPin, ArrowLeft, Clock, Navigation, X, CreditCard,
   AlertTriangle, RefreshCw, ChevronRight, CheckCircle2, Shield
-} from 'lucide-react';
+} from '../../components/StudentIcons.jsx';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios.js';
 import { useAuth } from '../../hooks/useAuth.js';

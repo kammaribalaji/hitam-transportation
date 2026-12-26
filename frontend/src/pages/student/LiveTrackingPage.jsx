@@ -31,7 +31,7 @@ import {
   ArrowRightLeft,
   Gauge,
   AlertTriangle,
-} from 'lucide-react'
+} from '../../components/StudentIcons.jsx'
 import { MapContainer, TileLayer, Polyline, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -847,4 +847,3 @@ export default function LiveTrackingPage() {
     </motion.div>
   )
 }
-

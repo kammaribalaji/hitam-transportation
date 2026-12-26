@@ -1,5 +1,7 @@
+import 'dotenv/config';
 import dotenv from 'dotenv';
 dotenv.config();
+import { signToken } from './config/jwt.js';
 import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
@@ -34,8 +36,13 @@ import transportApplicationsRoutes from './routes/transportApplications.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Load backend/.env in local development
+// Load backend/.env in local development (after any pre-checks)
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
+
+// Warn clearly if JWT_SECRET is missing at startup (the jwt module itself also throws on import)
+if (!process.env.JWT_SECRET) {
+  console.error('FATAL: Missing required environment variable: JWT_SECRET');
+}
 
 const app = express();
 

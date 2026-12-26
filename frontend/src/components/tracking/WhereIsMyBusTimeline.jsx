@@ -21,7 +21,7 @@ import {
   Search,
   MoreVertical,
   Edit3,
-} from 'lucide-react'
+} from '../StudentIcons.jsx'
 
 // Haversine distance formula for accurate km between stop coordinates
 function getHaversineKm(lat1, lon1, lat2, lon2) {

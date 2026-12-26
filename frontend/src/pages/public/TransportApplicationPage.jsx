@@ -217,13 +217,7 @@ export default function TransportApplicationPage() {
             >
               <ArrowLeft size={20} />
             </button>
-            <div className="w-9 h-9 bg-[#40A047] rounded-xl flex items-center justify-center shrink-0 shadow-sm">
-              <Bus size={20} className="text-white" />
-            </div>
-            <div>
-              <p className="font-bold text-sm sm:text-base leading-tight tracking-wide">HITAM TRANSPORT</p>
-              <p className="text-green-400 text-[11px] font-medium hidden sm:block">Smart Campus Mobility System</p>
-            </div>
+            <img src="/logo.png" alt="HITAM Transport" className="h-10 w-auto max-w-[180px] object-contain shrink-0" style={{ background: "#fff", borderRadius: 8, padding: 4 }} />
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">

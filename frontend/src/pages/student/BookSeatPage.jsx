@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { seatService, routeService } from '../../api/services.js'
 import { useAuth } from '../../hooks/useAuth.js'
-import { Bus } from 'lucide-react'
+import { Bus } from '../../components/StudentIcons.jsx'
 import { SeatFill } from '../../components/AllPageLoaders.jsx'
 
 const SEAT_COLORS = {
